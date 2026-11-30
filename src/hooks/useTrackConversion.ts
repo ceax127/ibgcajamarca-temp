@@ -14,17 +14,16 @@ export function trackConversion(sendTo: string) {
   getGtag()?.('event', 'conversion', { send_to: sendTo })
 }
 
-// Google's normalization for hashed emails: trim, lowercase, and for
-// gmail.com/googlemail.com drop the dots and any "+tag" in the local part.
+// Normalization from Google's guide for enhanced conversions with the Google
+// tag: trim, lowercase, and drop the dots before the domain for gmail.com /
+// googlemail.com. (Its API guide also strips "+tag"; the tag guide doesn't.)
 function normalizeEmail(email: string): string {
   const value = email.trim().toLowerCase()
   const at = value.lastIndexOf('@')
   if (at < 0) return value
   let local = value.slice(0, at)
   const domain = value.slice(at + 1)
-  if (domain === 'gmail.com' || domain === 'googlemail.com') {
-    local = local.split('+')[0].replace(/\./g, '')
-  }
+  if (domain === 'gmail.com' || domain === 'googlemail.com') local = local.replace(/\./g, '')
   return `${local}@${domain}`
 }
 

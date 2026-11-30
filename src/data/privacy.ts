@@ -20,11 +20,11 @@ export const privacySections: PrivacySection[] = [
     body: {
       es: [
         'Cuando nos escribes desde el formulario de contacto, recibimos tu nombre, tu correo electrónico y tu mensaje. Se nos envían por correo electrónico, a través del servicio de correo de Microsoft Azure, para poder responderte.',
-        'Usamos estos datos solo para responder a tu mensaje.',
+        'Usamos estos datos para responder a tu mensaje y, en forma cifrada, para medir nuestros anuncios (ver la sección siguiente).',
       ],
       en: [
         'When you write to us through the contact form, we receive your name, your email address and your message. They are sent to us by email, through Microsoft Azure’s email service, so we can reply to you.',
-        'We use this data only to reply to your message.',
+        'We use this data to reply to your message and, in encrypted form, to measure our ads (see the next section).',
       ],
     },
   },
@@ -33,11 +33,11 @@ export const privacySections: PrivacySection[] = [
     body: {
       es: [
         'Este sitio usa la etiqueta de Google (Google Ads) en todas sus páginas para saber cuántas personas llegan desde nuestros anuncios y qué acciones realizan, como visitar la página de contacto, pedir indicaciones para llegar o enviar el formulario. Google puede usar cookies para esta medición.',
-        'Cuando envías el formulario de contacto, compartimos con Google una versión cifrada (hash SHA-256) de tu correo electrónico para medir esa acción. El cifrado se hace en tu navegador: tu correo no se envía a Google en texto legible.',
+        'Cuando envías el formulario de contacto, compartimos con Google una versión cifrada (hash SHA-256) de tu correo electrónico para medir el envío y las acciones que realices después en el sitio durante esa visita. El código de este sitio cifra tu correo en tu navegador antes de compartirlo.',
       ],
       en: [
         'This site uses the Google tag (Google Ads) on every page to measure how many people arrive from our ads and which actions they take, such as visiting the contact page, asking for directions or sending the form. Google may use cookies for this measurement.',
-        'When you send the contact form, we share an encrypted version (SHA-256 hash) of your email address with Google to measure that action. The hashing happens in your browser: your email is not sent to Google in readable form.',
+        'When you send the contact form, we share an encrypted version (SHA-256 hash) of your email address with Google to measure the submission and the actions you take afterwards on the site during that visit. This site’s code hashes your email in your browser before sharing it.',
       ],
     },
   },
@@ -45,10 +45,10 @@ export const privacySections: PrivacySection[] = [
     title: { es: 'Contenido de otros servicios', en: 'Content from other services' },
     body: {
       es: [
-        'Las prédicas y el culto en vivo se muestran con reproductores de YouTube, y la ubicación de la iglesia con un mapa de Google Maps. Estos servicios pueden recoger datos y usar cookies según sus propias políticas de privacidad.',
+        'Las prédicas y el culto en vivo se muestran con reproductores de YouTube, y la ubicación de la iglesia con un mapa de Google Maps. Las tipografías del sitio se descargan de Google Fonts. Estos servicios pueden recoger datos y usar cookies según sus propias políticas de privacidad.',
       ],
       en: [
-        'Sermons and the live service are shown with YouTube players, and the church’s location with a Google Maps map. These services may collect data and use cookies under their own privacy policies.',
+        'Sermons and the live service are shown with YouTube players, and the church’s location with a Google Maps map. The site’s fonts are downloaded from Google Fonts. These services may collect data and use cookies under their own privacy policies.',
       ],
     },
   },
