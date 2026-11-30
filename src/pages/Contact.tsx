@@ -1,10 +1,11 @@
 import { type FormEvent, useState } from 'react'
+import { NavLink } from 'react-router-dom'
 import { MinistryIcon } from '../components/MinistryIcon'
 import { SectionHeading } from '../components/SectionHeading'
 import { useLanguage } from '../context/LanguageContext'
 import { CONTACT_API_URL, churchInfo, googleAds } from '../data/config'
 import { seoFor, usePageMeta } from '../hooks/usePageMeta'
-import { trackConversion } from '../hooks/useTrackConversion'
+import { trackConversion, trackConversionWithEmail } from '../hooks/useTrackConversion'
 
 type SubmitStatus = 'idle' | 'sending' | 'success' | 'error'
 
@@ -27,6 +28,9 @@ export function Contact() {
         body: JSON.stringify({ name, email, message, website }),
       })
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      // The server answers 200 to honeypot (bot) submissions too, so only a
+      // real visitor's delivered message counts as a conversion.
+      if (!website) void trackConversionWithEmail(googleAds.formSubmit.sendTo, email)
       setStatus('success')
       setName('')
       setEmail('')
@@ -195,6 +199,13 @@ export function Contact() {
           >
             {status === 'sending' ? t.contact.formSending : t.contact.formSend}
           </button>
+          <p className="text-xs text-slate-500 dark:text-night-400">
+            {t.contact.privacyNotice}{' '}
+            <NavLink to="/privacidad" className="font-medium text-brand-700 hover:underline dark:text-gold-300">
+              {t.contact.privacyLink}
+            </NavLink>
+            .
+          </p>
 
           {status === 'success' && (
             <p className="text-sm font-medium text-green-700 dark:text-green-400">{t.contact.formSuccess}</p>

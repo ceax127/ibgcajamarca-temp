@@ -14,6 +14,7 @@ import { InstitutoBiblico } from './pages/InstitutoBiblico'
 import { Ministries } from './pages/Ministries'
 import { MinistryDetail } from './pages/MinistryDetail'
 import { NotFound } from './pages/NotFound'
+import { Privacy } from './pages/Privacy'
 import { Sermons } from './pages/Sermons'
 
 function App() {
@@ -34,6 +35,7 @@ function App() {
           <Route path="/instituto-biblico" element={<InstitutoBiblico />} />
           <Route path="/ofrendas" element={<Giving />} />
           <Route path="/contacto" element={<Contact />} />
+          <Route path="/privacidad" element={<Privacy />} />
           <Route path="/admin/eventos" element={<AdminEvents />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

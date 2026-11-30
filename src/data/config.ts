@@ -66,6 +66,11 @@ export const googleAds = {
   directions: {
     sendTo: "AW-18502717560/73omCMLQv50dEPig5PZE",
   },
+  // Sent after the contact form is delivered, with the visitor's email
+  // (SHA-256 hashed in the browser) for enhanced conversions. Empty = off.
+  formSubmit: {
+    sendTo: "" as string,
+  },
 } as const;
 
 // Base URL of the same Function App (no trailing slash), derived from the

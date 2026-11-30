@@ -11,6 +11,7 @@ export const translations = {
       seminario: 'Instituto Bíblico',
       giving: 'Ofrendas',
       institute: 'Instituto',
+      privacy: 'Política de privacidad',
       contact: 'Contacto',
     },
     home: {
@@ -312,6 +313,8 @@ export const translations = {
       subtitle: '¿Tienes preguntas o quieres visitarnos? Escríbenos.',
       addressTitle: 'Dirección',
       getDirections: 'Cómo llegar',
+      privacyNotice: 'Al enviar este formulario aceptas nuestra',
+      privacyLink: 'política de privacidad',
       phoneTitle: 'Teléfono',
       emailTitle: 'Correo',
       followUs: 'Síguenos',
@@ -358,6 +361,7 @@ export const translations = {
       seminario: 'Bible Institute',
       giving: 'Giving',
       institute: 'Institute',
+      privacy: 'Privacy policy',
       contact: 'Contact',
     },
     home: {
@@ -659,6 +663,8 @@ export const translations = {
       subtitle: 'Have questions or want to visit us? Reach out.',
       addressTitle: 'Address',
       getDirections: 'Get directions',
+      privacyNotice: 'By sending this form you agree to our',
+      privacyLink: 'privacy policy',
       phoneTitle: 'Phone',
       emailTitle: 'Email',
       followUs: 'Follow Us',

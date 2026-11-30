@@ -83,7 +83,10 @@ export function Footer() {
       </div>
 
       <div className="border-t border-brand-900 py-4 text-center text-xs text-brand-300">
-        © {new Date().getFullYear()} {churchInfo.name}. {t.footer.rights}
+        © {new Date().getFullYear()} {churchInfo.name}. {t.footer.rights}{' '}
+        <NavLink to="/privacidad" className="underline-offset-2 hover:text-white hover:underline">
+          {t.nav.privacy}
+        </NavLink>
       </div>
     </footer>
   )

@@ -80,6 +80,16 @@
         "title": "Contact and directions | Grace Bible Church Cajamarca",
         "description": "Visit us at Av. Atahualpa 931, across from UNC, Cajamarca. Phone, email and a map to find Grace Bible Church."
       }
+    },
+    "/privacidad": {
+      "es": {
+        "title": "Política de privacidad | Iglesia Bíblica Gracia Cajamarca",
+        "description": "Qué datos recoge el sitio web de la Iglesia Bíblica Gracia Cajamarca, para qué se usan y con quién se comparten."
+      },
+      "en": {
+        "title": "Privacy policy | Grace Bible Church Cajamarca",
+        "description": "What data the Grace Bible Church Cajamarca website collects, what it is used for and who it is shared with."
+      }
     }
   }
 }

@@ -1,4 +1,8 @@
-type Gtag = (command: 'event', name: string, params: Record<string, unknown>) => void
+type Gtag = (command: 'event' | 'set', name: string, params: Record<string, unknown>) => void
+
+function getGtag(): Gtag | undefined {
+  return (window as unknown as { gtag?: Gtag }).gtag
+}
 
 /**
  * Sends a Google Ads conversion event (the base Google tag lives in
@@ -6,7 +10,42 @@ type Gtag = (command: 'event', name: string, params: Record<string, unknown>) =>
  * register fake conversions in the Google Ads account.
  */
 export function trackConversion(sendTo: string) {
-  if (!import.meta.env.PROD) return
-  const gtag = (window as unknown as { gtag?: Gtag }).gtag
-  gtag?.('event', 'conversion', { send_to: sendTo })
+  if (!import.meta.env.PROD || !sendTo) return
+  getGtag()?.('event', 'conversion', { send_to: sendTo })
+}
+
+// Google's normalization for hashed emails: trim, lowercase, and for
+// gmail.com/googlemail.com drop the dots and any "+tag" in the local part.
+function normalizeEmail(email: string): string {
+  const value = email.trim().toLowerCase()
+  const at = value.lastIndexOf('@')
+  if (at < 0) return value
+  let local = value.slice(0, at)
+  const domain = value.slice(at + 1)
+  if (domain === 'gmail.com' || domain === 'googlemail.com') {
+    local = local.split('+')[0].replace(/\./g, '')
+  }
+  return `${local}@${domain}`
+}
+
+async function sha256Hex(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * Conversion with enhanced-conversions user data. The email is hashed here,
+ * so the plain address never leaves the browser towards Google; the hash is
+ * set before the conversion fires, as Google requires.
+ */
+export async function trackConversionWithEmail(sendTo: string, email: string) {
+  if (!import.meta.env.PROD || !sendTo || !email) return
+  const gtag = getGtag()
+  if (!gtag) return
+  try {
+    gtag('set', 'user_data', { sha256_email_address: await sha256Hex(normalizeEmail(email)) })
+  } catch {
+    // crypto.subtle missing (very old browser): still count the conversion.
+  }
+  gtag('event', 'conversion', { send_to: sendTo })
 }
