@@ -69,7 +69,7 @@ export const googleAds = {
   // Sent after the contact form is delivered, with the visitor's email
   // (SHA-256 hashed in the browser) for enhanced conversions. Empty = off.
   formSubmit: {
-    sendTo: "" as string,
+    sendTo: "AW-18502717560/-FJcCPeq1sIdEPig5PZE" as string,
   },
 } as const;
 
